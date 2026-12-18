@@ -14,7 +14,7 @@ import { googleSignIn } from './auth.service';
 
 import { generateOtp } from '../../lib/generateOTP';
 import redis from '../../config/redis';
-import { sendEmailOtpForVarification } from '../../lib/mailer';
+import { sendEmailOtpForVarification } from './auth.service';
 
 // ============================================
 // CONSTANTS
