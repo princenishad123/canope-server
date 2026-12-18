@@ -32,7 +32,7 @@ const REFRESH_TOKEN_MAX_AGE = 7 * 24 * 60 * 60 * 1000; // 7 days
 const cookieOptions = () => ({
   httpOnly: true,
   secure: process.env.NODE_ENV === 'production',
-  sameSite: 'lax' as const,
+  sameSite: 'none' as const,
   path: '/',
 });
 
@@ -40,11 +40,13 @@ const setAuthCookies = (res: Response, accessToken: string, refreshToken: string
   res.cookie('accessToken', accessToken, {
     ...cookieOptions(),
     maxAge: ACCESS_TOKEN_MAX_AGE,
+    domain: '.vercel.app',
   });
 
   res.cookie('refreshToken', refreshToken, {
     ...cookieOptions(),
     maxAge: REFRESH_TOKEN_MAX_AGE,
+    domain: '.vercel.app',
   });
 };
 
