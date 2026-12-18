@@ -103,7 +103,7 @@ export const sendVerificationOtp = asyncHandler(async (req: Request, res: Respon
 // ============================================
 
 export const verifyOtp = asyncHandler(async (req: Request, res: Response) => {
-  const { email, otp, name, password } = req.body;
+  const { email, otp } = req.body;
 
   const normalizedEmail = email?.toLowerCase().trim();
 
@@ -130,24 +130,8 @@ export const verifyOtp = asyncHandler(async (req: Request, res: Response) => {
   let isNewUser = false;
 
   if (!user) {
-    if (!name || !password) {
-      throw new apiError(400, 'Name and password are required for registration');
-    }
-
-    if (name.trim().length < 2) {
-      throw new apiError(400, 'Name must be at least 2 characters');
-    }
-
-    if (password.length < 8) {
-      throw new apiError(400, 'Password must be at least 8 characters');
-    }
-
-    const hashedPassword = await bcrypt.hash(password, 12);
-
     user = await Auth.create({
-      name: name.trim(),
       email: normalizedEmail,
-      password: hashedPassword,
     });
 
     isNewUser = true;

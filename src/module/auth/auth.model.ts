@@ -13,7 +13,6 @@ const authSchema = new Schema<IAuth>(
   {
     name: {
       type: String,
-      required: true,
       trim: true,
     },
 
