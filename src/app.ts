@@ -26,7 +26,7 @@ const app = express();
 
 app.use(
   cors({
-    origin: 'https://canope-client.vercel.app',
+    origin: ['https://canope-client.vercel.app'],
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
     credentials: true,
   })

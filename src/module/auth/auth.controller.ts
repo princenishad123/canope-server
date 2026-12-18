@@ -28,13 +28,12 @@ const REFRESH_TOKEN_MAX_AGE = 7 * 24 * 60 * 60 * 1000; // 7 days
 // ============================================
 // COOKIE HELPERS
 // ============================================
-
 const cookieOptions = () => ({
   httpOnly: true,
   secure: process.env.NODE_ENV === 'production',
   sameSite: 'none' as const,
   path: '/',
-  domain: '.vercel.app',
+  // domain remove karo
 });
 
 const setAuthCookies = (res: Response, accessToken: string, refreshToken: string) => {
