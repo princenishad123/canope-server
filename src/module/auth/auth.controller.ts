@@ -34,13 +34,13 @@ const cookieOptions = () => ({
   secure: process.env.NODE_ENV === 'production',
   sameSite: 'none' as const,
   path: '/',
+  domain: '.vercel.app',
 });
 
 const setAuthCookies = (res: Response, accessToken: string, refreshToken: string) => {
   res.cookie('accessToken', accessToken, {
     ...cookieOptions(),
     maxAge: ACCESS_TOKEN_MAX_AGE,
-    domain: '.vercel.app',
   });
 
   res.cookie('refreshToken', refreshToken, {
