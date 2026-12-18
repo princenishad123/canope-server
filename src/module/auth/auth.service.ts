@@ -14,9 +14,9 @@ export const googleSignIn = async (idToken: string) => {
 
 export const sendEmailOtpForVarification = async (email: string, otp: string) => {
   await resend.emails.send({
-    from: 'Acme <onboarding@resend.dev>',
-    to: ['saan.i21315@gmail.com'],
-    subject: 'Your Canope Verification Code',
+    from: 'ScanChoice <no-reply@updates.scanchoice.shop>',
+    to: [email],
+    subject: 'Your ScanChoice Verification Code',
     html: generateOtpEmailTemplate(otp),
   });
 };
